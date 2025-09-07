@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Application</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 🔹 Header */
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, #1c1f26, #0a0a0a);
+      padding: 15px 40px;
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.6);
+    }
+    header .logo {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    header .nav {
+      font-size: 16px;
+    }
+
+    /* 🔹 Main Container */
+    .container {
+      margin-top: 40px;
+      width: 85%;
+      max-width: 650px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2, h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1c1f26;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #2c2f36;
+    }
+
+    select, button {
+      margin-top: 8px;
+      padding: 12px;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    select {
+      background: #fff;
+      color: #111;
+    }
+
+    select:focus {
+      border-color: #1e3c72;
+      box-shadow: 0 0 6px rgba(30,60,114,0.5);
+    }
+
+    button {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #2a5298, #1e3c72);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    .quiz-box {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f7f7f7;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.05);
+    }
+
+    #progress {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #2a5298;
+      text-align: right;
+    }
+
+    #question {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #1c1f26;
+    }
+
+    .options button {
+      background: #fff;
+      color: #111;
+      text-align: left;
+      font-weight: normal;
+      border: 1px solid #ddd;
+      margin: 8px 0;
+      transition: all 0.3s ease;
+    }
+
+    .options button:hover {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      transform: scale(1.02);
+    }
+
+    /* ✅ Highlight selected option */
+    .selected {
+      background: linear-gradient(135deg, #1e3c72, #2a5298) !important;
+      color: #fff !important;
+      font-weight: bold;
+    }
+
+    #result {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 15px;
+      color: #B12704;
+      font-weight: bold;
+    }
+
+    /* 🎨 Results Page Styling */
+    .results-container {
+      text-align: left;
+      margin-top: 20px;
+    }
+    .results-container li {
+      background: #f9f9f9;
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin: 10px 0;
+      border-left: 6px solid #ddd;
+      list-style: none;
+    }
+    .results-container li.correct {
+      border-left-color: #28a745;
+      background: #e9f9ee;
+    }
+    .results-container li.wrong {
+      border-left-color: #dc3545;
+      background: #fdeaea;
+    }
+    .score-box {
+      background: #1e3c72;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <!-- 🔹 BMW-style header -->
+  <header>
+    <div class="logo">QuizMaster</div>
+    <div class="nav">🚀 Smart Quiz</div>
+  </header>
+
+  <div class="container">
+
+    <!-- Selection Page -->
+    <div id="selectionPage">
+      <h2>📚 Start Your Quiz</h2>
+      <label for="categorySelect">Choose Category:</label>
+      <select id="categorySelect">
+        <option value="">--Select Category--</option>
+      </select>
+
+      <label for="difficultySelect">Choose Difficulty:</label>
+      <select id="difficultySelect">
+        <option value="">--Select Difficulty--</option>
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+        <option value="mixed">Mixed</option>
+      </select>
+
+      <label for="numQuestionsSelect">Number of Questions:</label>
+      <select id="numQuestionsSelect">
+        <option value="">--Select Count--</option>
+        <option value="10">10</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+      </select>
+
+      <button id="startBtn" class="hidden">Start Quiz 🚀</button>
+    </div>
+
+    <!-- Quiz Page -->
+    <div id="quizPage" class="hidden">
+      <h3 id="quizTitle">Quiz Time 📝</h3>
+      <div class="quiz-box">
+        <p id="progress"></p>
+        <p id="question"></p>
+        <div class="options" id="options"></div>
+        <button id="nextBtn" class="hidden">Next ➡️</button>
+        <p id="result"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ✅ Load dataset -->
+  <script src="quiz_data.js"></script>
+  <script>
+let questions = [];
+let currentIndex = 0;
+let score = 0;
+let userAnswers = []; 
+
+const categorySelect = document.getElementById("categorySelect");
+const difficultySelect = document.getElementById("difficultySelect");
+const numQuestionsSelect = document.getElementById("numQuestionsSelect");
+const startBtn = document.getElementById("startBtn");
+const selectionPage = document.getElementById("selectionPage");
+const quizPage = document.getElementById("quizPage");
+const progressEl = document.getElementById("progress");
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const nextBtn = document.getElementById("nextBtn");
+const resultEl = document.getElementById("result");
+
+// ✅ Get selected category from category.html
+const savedCategory = localStorage.getItem("selectedCategory");
+
+if (savedCategory) {
+  const option = Array.from(categorySelect.options).find(opt => opt.value === savedCategory);
+  if (option) {
+    categorySelect.value = savedCategory;
+    categorySelect.disabled = true;
+  }
+  difficultySelect.value = "easy";
+  numQuestionsSelect.value = "10";
+  toggleStartButton();
+}
+
+// Populate categories dynamically
+const categories = [...new Set(dataset.map(q => q.category))];
+categories.forEach(cat => {
+  const opt = document.createElement("option");
+  opt.value = cat;
+  opt.textContent = cat;
+  categorySelect.appendChild(opt);
+});
+
+function toggleStartButton() {
+  if (categorySelect.value && difficultySelect.value && numQuestionsSelect.value) {
+    startBtn.classList.remove("hidden");
+  } else {
+    startBtn.classList.add("hidden");
+  }
+}
+categorySelect.addEventListener("change", toggleStartButton);
+difficultySelect.addEventListener("change", toggleStartButton);
+numQuestionsSelect.addEventListener("change", toggleStartButton);
+
+startBtn.addEventListener("click", () => {
+  const selectedCategory = categorySelect.value;
+  const selectedDifficulty = difficultySelect.value;
+  const numQuestions = parseInt(numQuestionsSelect.value);
+
+  let filtered = dataset.filter(q => q.category === selectedCategory);
+
+  if (selectedDifficulty !== "mixed") {
+    filtered = filtered.filter(q => q.difficulty === selectedDifficulty);
+  }
+
+  if (filtered.length === 0) {
+    alert("No questions available for this selection.");
+    return;
+  }
+
+  questions = shuffleArray(filtered).slice(0, numQuestions);
+  currentIndex = 0;
+  score = 0;
+  userAnswers = [];
+  selectionPage.classList.add("hidden");
+  quizPage.classList.remove("hidden");
+  showQuestion();
+});
+
+function showQuestion() {
+  const q = questions[currentIndex];
+  progressEl.textContent = `Question ${currentIndex+1} of ${questions.length}`;
+  questionEl.textContent = `${q.question}`;
+  optionsEl.innerHTML = "";
+  resultEl.textContent = "";
+  nextBtn.classList.add("hidden");
+
+  for (let i = 1; i <= 4; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = q[`option${i}`];
+    btn.onclick = () => selectAnswer(btn);
+    optionsEl.appendChild(btn);
+  }
+
+  // restore previous selection if user goes back
+  if (userAnswers[currentIndex]) {
+    Array.from(optionsEl.children).forEach(btn => {
+      if (btn.textContent === userAnswers[currentIndex]) {
+        btn.classList.add("selected");
+      }
+    });
+    nextBtn.classList.remove("hidden");
+  }
+}
+
+function selectAnswer(selectedBtn) {
+  const selected = selectedBtn.textContent;
+  userAnswers[currentIndex] = selected;
+
+  // Allow reselection → just highlight only the latest
+  Array.from(optionsEl.children).forEach(btn => btn.classList.remove("selected"));
+  selectedBtn.classList.add("selected");
+
+  nextBtn.classList.remove("hidden");
+}
+
+nextBtn.addEventListener("click", () => {
+  currentIndex++;
+  if (currentIndex < questions.length) {
+    showQuestion();
+  } else {
+    showResults();
+  }
+});
+
+function showResults() {
+  quizPage.innerHTML = `<h3>🎉 Quiz Completed!</h3>`;
+  let resultHTML = "<div class='results-container'><ol>";
+  questions.forEach((q, idx) => {
+    const userAns = userAnswers[idx] || "No Answer";
+    const isCorrect = userAns === q.answer;
+    if (isCorrect) score++;
+    resultHTML += `<li class="${isCorrect ? 'correct' : 'wrong'}">
+      <strong>Q${idx+1}:</strong> ${q.question}<br>
+      <strong>Your Answer:</strong> ${userAns} <br>
+      <strong>Correct Answer:</strong> ${q.answer}
+    </li>`;
+  });
+  resultHTML += "</ol></div>";
+  quizPage.innerHTML += resultHTML;
+  quizPage.innerHTML += `<div class="score-box">Your Total Score: ${score}/${questions.length}</div>
+  <button onclick="window.location.reload()">Restart Quiz 🔄</button>`;
+}
+
+function shuffleArray(arr) {
+  return arr.map(a => ({ sort: Math.random(), value: a }))
+            .sort((a, b) => a.sort - b.sort)
+            .map(a => a.value);
+}
+  </script>
+</body>
+</html>

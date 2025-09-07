@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Category - QuizMaster</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://kit.fontawesome.com/2f4f3d4b0a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Background blobs & particles -->
+  <div class="background">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+    <div id="particles"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">QuizMaster</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="login-btn">Login</button>
+  </header>
+
+  <!-- Categories Section -->
+  <section class="main">
+    <div class="category-container">
+      <h1 class="page-title">Choose a Category 🧑‍💻</h1>
+      <p class="page-subtitle">Select a topic and start practicing smartly.</p>
+
+      <div class="category-grid">
+        <div class="category-card" onclick="goToQuiz('dsa')">
+          <i class="fas fa-code"></i>
+          <span>Data Structures</span>
+        </div>
+        <div class="category-card" onclick="goToQuiz('os')">
+          <i class="fas fa-desktop"></i>
+          <span>Operating System</span>
+        </div>
+        <div class="category-card" onclick="goToQuiz('dbms')">
+          <i class="fas fa-database"></i>
+          <span>DBMS</span>
+        </div>
+        <div class="category-card" onclick="goToQuiz('se')">
+          <i class="fas fa-project-diagram"></i>
+          <span>Software Engineering</span>
+        </div>
+        <div class="category-card" onclick="goToQuiz('cn')">
+          <i class="fas fa-network-wired"></i>
+          <span>Computer Networks</span>
+        </div>
+        <div class="category-card" onclick="goToQuiz('aiml')">
+          <i class="fas fa-robot"></i>
+          <span>AI & ML</span>
+        </div>
+        <div class="category-card" onclick="goToQuiz('cloud')">
+          <i class="fas fa-cloud"></i>
+          <span>Cloud Computing</span>
+        </div>
+        <div class="category-card" onclick="goToQuiz('cyber')">
+          <i class="fas fa-shield-alt"></i>
+          <span>Cyber Security</span>
+        </div>
+        <div class="category-card" onclick="goToQuiz('aptitude')">
+          <i class="fas fa-brain"></i>
+          <span>Aptitude</span>
+        </div>
+        <div class="category-card" onclick="goToQuiz('coding')">
+          <i class="fas fa-laptop-code"></i>
+          <span>Coding</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#">Help</a>
+        <a href="#">About</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 QuizMaster. All rights reserved.</p>
+      <div class="socials">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-linkedin-in"></i>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  function goToQuiz(category) {
+    // Save selected category in localStorage
+    localStorage.setItem("selectedCategory", category);
+
+    // Redirect to quiz page
+    window.location.href = "quiz.html";
+  }
+</script>
+
+</body>
+</html>
